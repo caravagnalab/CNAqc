@@ -70,9 +70,9 @@ or `CNAqc::chr_coordinates_GRCh38`. Default is NULL}
 
 \item{blacklist_indels}{It might be often hard to perform variant calling 
 on indels, leading to the accumulation of errors. This could potentially reduce the performances 
-of the subsequent analyses. When setting to \TRUE, mutations classified as indels will be
+of the subsequent analyses. When setting to \code{TRUE}, mutations classified as indels will be
 blacklisted, so that they will not be lost, but will not be used in the peak analysis 
-and for the CCF estimation. Default if \FALSE.}
+and for the CCF estimation. Default if \code{FALSE}.}
 }
 \value{
 A CNAqc object of class `cnaqc`, with S3 methods for printing,

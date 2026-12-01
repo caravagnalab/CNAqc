@@ -235,16 +235,16 @@ SBS_counts = function(x){
   x$SBS$counts
 }
 
-#' Plost SBS counts
+#' Plot SBS counts
 #'
 #' @description Canonical plot of SBS count from a sample, obtained
 #' upon mapping substitutions to contexts via function \code{SBS}.
 #'
 #' The function allows to highlight in red a substitution that occurs with
-#' a frequency above a desired cutoff (default 5%).
+#' a frequency above a desired cutoff (default 5\%).
 #'
 #' @param x A CNAqc object.
-#' @param highlight Minimum frequency to color in red a bar of the barplot (default 5%).
+#' @param highlight Minimum frequency to color in red a bar of the barplot (default 5\%).
 #'
 #' @return A ggplot object.
 #' @export

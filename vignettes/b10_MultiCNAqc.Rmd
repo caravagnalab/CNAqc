@@ -50,7 +50,7 @@ geno_tidy = vcfR::extract_gt_tidy(set6) %>%
 # Sample mutations in the CNAqc format
 sample_mutations = lapply(geno_tidy, function(x) {
   dplyr::bind_cols(info_tidy, fix_tidy) %>% 
-    dplyr::full_join(x, by = "Key") %>%
+    dplyr::full_join(x, by = "VariantKey") %>%
     dplyr::filter(FILTER == "PASS") %>% 
     dplyr::mutate(DP = as.numeric(gt_NR), NV = as.numeric(gt_NV)) %>%
     dplyr::mutate(VAF = NV / DP) %>%
