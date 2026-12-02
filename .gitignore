@@ -12,3 +12,4 @@ Set.06.WGS.merged_filtered.vcf
 /_site/
 /.ci-library/
 /_ci-check/
+/.ci-cache/

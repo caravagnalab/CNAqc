@@ -2,6 +2,10 @@ phase <- commandArgs(trailingOnly = TRUE)[[1L]]
 snapshot <- "https://packagemanager.posit.co/cran/2026-07-29"
 lockfile <- ".github/ci/linux-lock.json"
 check_args <- c("--no-manual")
+bioc_cache <- file.path(getwd(), ".ci-cache", "bioc")
+dir.create(bioc_cache, recursive = TRUE, showWarnings = FALSE)
+stopifnot(dir.exists(bioc_cache))
+Sys.setenv(BFC_CACHE = bioc_cache)
 Sys.setenv(
   "_R_CHECK_CRAN_INCOMING_REMOTE_" = "false",
   NOT_CRAN = "true"

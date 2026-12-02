@@ -10,3 +10,4 @@
 ^_site$
 ^\.ci-library$
 ^_ci-check$
+^\.ci-cache$
