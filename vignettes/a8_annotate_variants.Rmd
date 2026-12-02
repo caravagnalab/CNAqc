@@ -71,23 +71,17 @@ x %>% Mutations
 
 CNAqc uses databases from [Bioconductor](https://www.bioconductor.org/) to annotate the variants; installation of these databases might take a bit of time because ~1GB of data have to be downloaded. This will happen only the first time the annotation is run.
 
-```{r, warning=FALSE, message=FALSE}
-# Reference against which we mapped the reads
-reference_genome <- example_dataset_CNAqc$reference
+```{r, eval=FALSE}
+if (!requireNamespace("BiocManager", quietly = TRUE)) {
+  install.packages("BiocManager", repos = "https://cloud.r-project.org")
+}
 
-# All those packages are distributed in Bioconductor
-if (!requireNamespace("BiocManager", quietly = TRUE))
-    install.packages("BiocManager", repos="http://cran.us.r-project.org")
-
-# We have to install the corresponding txdb package for transcript annotations
-paste0("TxDb.Hsapiens.UCSC.",reference_genome, ".knownGene") %>% BiocManager::install()
-
-# We have to install also the BS database for the sequences (it may take some time)
-paste0("BSgenome.Hsapiens.UCSC.",reference_genome) %>% BiocManager::install()
-
-# Then these two packages provide useful utilities to deal with biological databases
-"Organism.dplyr" %>% BiocManager::install()
-"org.Hs.eg.db" %>% BiocManager::install()
+BiocManager::install(c(
+  "TxDb.Hsapiens.UCSC.hg19.knownGene",
+  "BSgenome.Hsapiens.UCSC.hg19",
+  "Organism.dplyr",
+  "org.Hs.eg.db"
+), update = FALSE, ask = FALSE)
 ```
 
 ## Drivers known to CNAqc

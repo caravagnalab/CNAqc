@@ -18,8 +18,6 @@ knitr::opts_chunk$set(
 require(CNAqc)
 require(tidyverse)
 require(vcfR)
-install.packages("devtools", repos="http://cran.us.r-project.org")
-devtools::install_github("thomasp85/patchwork")
 
 VCF_url = "https://raw.githubusercontent.com/caravagnalab/CNAqc_datasets/main/MSeq_Set06/Mutations/Set.06.WGS.merged_filtered.vcf"
 

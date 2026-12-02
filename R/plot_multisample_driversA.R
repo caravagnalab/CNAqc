@@ -157,17 +157,9 @@ plot_multisample_drivers = function(x,
   }
 
   # maftools mutations object
-  maftools_mutations = lapply(1:length(L),
-         function(i)
-           single_cnaqc_to_maftools(
-             x,
-             names(x)[i],
-             sample_name,
-             Hugo_Symbol_column = Hugo_Symbol_column,
-             Variant_Classification_column = Variant_Classification_column
-           ))
-
-
+  maftools_mutations = multisample_cnaqc_to_maftools(
+    L, Hugo_Symbol_column, Variant_Classification_column
+  )
 
   # Colours adopted
   CNA_colors = CNAqc:::get_karyotypes_colors(x$karyotype)
@@ -265,6 +257,19 @@ plot_multisample_drivers = function(x,
   dev.off()
 }
 
+multisample_cnaqc_to_maftools = function(samples, Hugo_Symbol_column,
+                                          Variant_Classification_column)
+{
+  lapply(seq_along(samples), function(i) {
+    single_cnaqc_to_maftools(
+      x = samples[[i]],
+      sample_name = names(samples)[[i]],
+      Hugo_Symbol_column = Hugo_Symbol_column,
+      Variant_Classification_column = Variant_Classification_column
+    )
+  })
+}
+
 single_cnaqc_to_maftools = function(x,
                                     sample_name,
                                     Hugo_Symbol_column = 'gene_symbol',
@@ -274,7 +279,7 @@ single_cnaqc_to_maftools = function(x,
   # Certain things ar fixed
   mutations = x %>% get_drivers()
 
-  if(nrow(mutations))
+  if(nrow(mutations) == 0L)
   {
     cli::cli_alert_warning("Sample {.field {sample_name}} has no driver mutations ")
   }
@@ -286,7 +291,7 @@ single_cnaqc_to_maftools = function(x,
   mutations$Tumor_Seq_Allele2 = mutations$alt
 
   # Sample name (from the input named list)
-  mutations$Tumor_Sample_Barcode = sample_name
+  mutations$Tumor_Sample_Barcode = rep(sample_name, nrow(mutations))
 
   # Variant_Type -
   # - https://docs.gdc.cancer.gov/Encyclopedia/pages/Variant_Type/
@@ -321,7 +326,7 @@ single_cnaqc_to_maftools = function(x,
     return("UNKNOWN")
   }
 
-  mutations$Variant_Type = sapply(1:nrow(mutations), Variant_Type, mutations = mutations)
+  mutations$Variant_Type = vapply(seq_len(nrow(mutations)), Variant_Type, character(1L), mutations = mutations)
 
   # Genes (from input)
   if(!(Hugo_Symbol_column %in% colnames(mutations)))

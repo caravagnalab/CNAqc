@@ -7,3 +7,6 @@
 ^\.travis\.yml$
 ^\.github$
 ^LICENSE\.md$
+^_site$
+^\.ci-library$
+^_ci-check$

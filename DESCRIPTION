@@ -69,8 +69,11 @@ Suggests:
     knitr,
     rmarkdown,
     org.Hs.eg.db,
+    BSgenome.Hsapiens.UCSC.hg38,
+    tidyverse,
     Organism.dplyr,
     mclust,
+    patchwork,
     testthat (>= 3.0.0)
 VignetteBuilder: knitr
 URL: https://github.com/caravagnalab/CNAqc
