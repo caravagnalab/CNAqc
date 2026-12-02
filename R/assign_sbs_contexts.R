@@ -22,7 +22,12 @@
 #' @examples
 #' \dontrun{
 #' data('example_dataset_CNAqc')
-#' x = init(mutations = example_dataset_CNAqc$mutations, cna =example_dataset_CNAqc$cna, purity = example_dataset_CNAqc$purity)
+#' x = init(
+#'   mutations = example_dataset_CNAqc$mutations,
+#'   cna = example_dataset_CNAqc$cna,
+#'   purity = example_dataset_CNAqc$purity,
+#'   ref = example_dataset_CNAqc$reference
+#' )
 #'
 #' x = SBS(x)
 #'
@@ -218,7 +223,12 @@ SBS = function(x)
 #' @examples
 #' \dontrun{
 #' data('example_dataset_CNAqc')
-#' x = init(mutations = example_dataset_CNAqc$mutations, cna =example_dataset_CNAqc$cna, purity = example_dataset_CNAqc$purity)
+#' x = init(
+#'   mutations = example_dataset_CNAqc$mutations,
+#'   cna = example_dataset_CNAqc$cna,
+#'   purity = example_dataset_CNAqc$purity,
+#'   ref = example_dataset_CNAqc$reference
+#' )
 #'
 #' x = SBS(x)
 #'
@@ -251,7 +261,12 @@ SBS_counts = function(x){
 #'
 #' @examples
 #' data('example_dataset_CNAqc')
-#' x = init(mutations = example_dataset_CNAqc$mutations, cna =example_dataset_CNAqc$cna, purity = example_dataset_CNAqc$purity)
+#' x = init(
+#'   mutations = example_dataset_CNAqc$mutations,
+#'   cna = example_dataset_CNAqc$cna,
+#'   purity = example_dataset_CNAqc$purity,
+#'   ref = example_dataset_CNAqc$reference
+#' )
 #'
 #' x = SBS(x)
 #'
