@@ -156,7 +156,7 @@ SBS = function(x)
 
   # identify trinucleotides motif
   data$cat <- ifelse(
-    data$ref%in%c("C","T"),
+    as.character(data$ref) %in% c("C", "T"),
     paste0(
       subseq(data$context,1,1), "[", data$ref, ">", data$alt, "]", subseq(data$context,3,3)
     ),
