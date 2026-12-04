@@ -19,6 +19,7 @@ prepare_input_data = function(mutations, cna, tumour_purity, blacklist_indels)
       )
     )
   
+  if (is.null(blacklist_indels)) blacklist_indels = FALSE
   if(blacklist_indels) {
     mutations = mutations %>% 
       mutate(blacklisted = case_when(
