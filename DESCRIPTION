@@ -26,6 +26,7 @@ Depends:
     R (>= 3.6)
 biocViews:
 Imports: 
+    reshape2,
     Rhtslib,
     Rsamtools,
     GenomicRanges,
