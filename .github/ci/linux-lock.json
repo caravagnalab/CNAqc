@@ -11,7 +11,7 @@
       "type": "deps",
       "direct": true,
       "binary": false,
-      "dependencies": ["Rhtslib", "Rsamtools", "GenomicRanges", "crayon", "ggpubr", "ggrepel", "BMix", "vcfR", "clisymbols", "RColorBrewer", "VariantAnnotation", "easypar", "gtools", "magrittr", "dplyr", "ggplot2", "cli", "tibble", "tidyr", "akima", "AnnotationDbi", "cowplot", "ggsci", "peakPick", "progress", "readr", "R.utils", "ComplexHeatmap", "scales", "data.table"],
+      "dependencies": ["reshape2", "Rhtslib", "Rsamtools", "GenomicRanges", "crayon", "ggpubr", "ggrepel", "BMix", "vcfR", "clisymbols", "RColorBrewer", "VariantAnnotation", "easypar", "gtools", "magrittr", "dplyr", "ggplot2", "cli", "tibble", "tidyr", "akima", "AnnotationDbi", "cowplot", "ggsci", "peakPick", "progress", "readr", "R.utils", "ComplexHeatmap", "scales", "data.table"],
       "deps": [
         {
           "ref": "R",
@@ -19,6 +19,13 @@
           "package": "R",
           "op": ">=",
           "version": "3.6"
+        },
+        {
+          "ref": "reshape2",
+          "type": "Imports",
+          "package": "reshape2",
+          "op": "",
+          "version": ""
         },
         {
           "ref": "Rhtslib",
@@ -31608,6 +31615,209 @@
       "dep_types": ["Depends", "Imports", "LinkingTo"],
       "params": [],
       "install_args": [],
+      "sysreqs": "",
+      "sysreqs_packages": {}
+    },
+    {
+      "ref": "plyr",
+      "package": "plyr",
+      "version": "1.8.9",
+      "type": "standard",
+      "direct": false,
+      "binary": false,
+      "dependencies": ["Rcpp"],
+      "deps": [
+        {
+          "ref": "abind",
+          "type": "suggests",
+          "package": "abind",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "covr",
+          "type": "suggests",
+          "package": "covr",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "doParallel",
+          "type": "suggests",
+          "package": "doParallel",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "foreach",
+          "type": "suggests",
+          "package": "foreach",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "iterators",
+          "type": "suggests",
+          "package": "iterators",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "itertools",
+          "type": "suggests",
+          "package": "itertools",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "R",
+          "type": "depends",
+          "package": "R",
+          "op": ">=",
+          "version": "3.1.0"
+        },
+        {
+          "ref": "Rcpp",
+          "type": "imports",
+          "package": "Rcpp",
+          "op": ">=",
+          "version": "0.11.0"
+        },
+        {
+          "ref": "Rcpp",
+          "type": "linkingto",
+          "package": "Rcpp",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "tcltk",
+          "type": "suggests",
+          "package": "tcltk",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "testthat",
+          "type": "suggests",
+          "package": "testthat",
+          "op": "",
+          "version": ""
+        }
+      ],
+      "vignettes": false,
+      "needscompilation": true,
+      "metadata": {
+        "RemoteType": "standard",
+        "RemotePkgRef": "plyr",
+        "RemoteRef": "plyr",
+        "RemoteRepos": "https://packagemanager.posit.co/cran/2026-07-29",
+        "RemotePkgPlatform": "source",
+        "RemoteSha": "1.8.9"
+      },
+      "sources": ["https://packagemanager.posit.co/cran/2026-07-29/src/contrib/plyr_1.8.9.tar.gz", "https://packagemanager.posit.co/cran/2026-07-29/src/contrib/Archive/plyr/plyr_1.8.9.tar.gz"],
+      "target": "src/contrib/plyr_1.8.9.tar.gz",
+      "platform": "source",
+      "rversion": "*",
+      "directpkg": false,
+      "license": "MIT + file LICENSE",
+      "sha256": "15b5e7f711d53bf41b8687923983b8ef424563aa2f74c5195feb5b1df1aee103",
+      "filesize": 401488,
+      "dep_types": ["Depends", "Imports", "LinkingTo"],
+      "params": [],
+      "install_args": [],
+      "repotype": "cran",
+      "sysreqs": "",
+      "sysreqs_packages": {}
+    },
+    {
+      "ref": "reshape2",
+      "package": "reshape2",
+      "version": "1.4.5",
+      "type": "standard",
+      "direct": false,
+      "binary": false,
+      "dependencies": ["plyr", "Rcpp", "stringr"],
+      "deps": [
+        {
+          "ref": "covr",
+          "type": "suggests",
+          "package": "covr",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "lattice",
+          "type": "suggests",
+          "package": "lattice",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "plyr",
+          "type": "imports",
+          "package": "plyr",
+          "op": ">=",
+          "version": "1.8.1"
+        },
+        {
+          "ref": "R",
+          "type": "depends",
+          "package": "R",
+          "op": ">=",
+          "version": "3.1"
+        },
+        {
+          "ref": "Rcpp",
+          "type": "imports",
+          "package": "Rcpp",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "Rcpp",
+          "type": "linkingto",
+          "package": "Rcpp",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "stringr",
+          "type": "imports",
+          "package": "stringr",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "testthat",
+          "type": "suggests",
+          "package": "testthat",
+          "op": ">=",
+          "version": "3.0.0"
+        }
+      ],
+      "vignettes": false,
+      "needscompilation": true,
+      "metadata": {
+        "RemoteType": "standard",
+        "RemotePkgRef": "reshape2",
+        "RemoteRef": "reshape2",
+        "RemoteRepos": "https://packagemanager.posit.co/cran/2026-07-29",
+        "RemotePkgPlatform": "source",
+        "RemoteSha": "1.4.5"
+      },
+      "sources": ["https://packagemanager.posit.co/cran/2026-07-29/src/contrib/reshape2_1.4.5.tar.gz", "https://packagemanager.posit.co/cran/2026-07-29/src/contrib/Archive/reshape2/reshape2_1.4.5.tar.gz"],
+      "target": "src/contrib/reshape2_1.4.5.tar.gz",
+      "platform": "source",
+      "rversion": "*",
+      "directpkg": false,
+      "license": "MIT + file LICENSE",
+      "sha256": "0ead5acd0153e5073b3c24e8e782982a4eab3aaa768ba17700d796fb13b68cef",
+      "filesize": 38080,
+      "dep_types": ["Depends", "Imports", "LinkingTo"],
+      "params": [],
+      "install_args": [],
+      "repotype": "cran",
       "sysreqs": "",
       "sysreqs_packages": {}
     }
